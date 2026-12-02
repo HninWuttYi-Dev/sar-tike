@@ -17,7 +17,7 @@
 - **MediatR `12.5.0`** (Apache-2.0) — pinned to 12.x because MediatR 13+ requires a commercial licence key
 - **OpenAPI + Scalar UI** at `/scalar/v1` in Development
 - **xUnit + `Microsoft.AspNetCore.Mvc.Testing`** with an open in-memory SQLite connection
-- **React + Vite + TypeScript** in `web/` with a Looseleaf / paper sticky-note UI and Myanmar font (`Padauk` / `Noto Sans Myanmar`)
+- **React + Vite + TypeScript** in `frontend/` with a Looseleaf / paper sticky-note UI and Myanmar font (`Padauk` / `Noto Sans Myanmar`)
 
 ---
 
@@ -25,24 +25,24 @@
 
 ### 1. Run the API
 ```bash
-dotnet run --project src/SarTike.Api
+dotnet run --project backend/src/SarTike.Api
 ```
-- API listens on `http://localhost:5093` (see `src/SarTike.Api/Properties/launchSettings.json`).
+- API listens on `http://localhost:5093` (see `backend/src/SarTike.Api/Properties/launchSettings.json`).
 - Scalar API docs: `http://localhost:5093/scalar/v1`
 - In Development, `EnsureCreated()` creates `SarTike.db` and seeds 4 people (`ဦးမောင်မောင်`, `မမေ`, `ကိုအောင်ကျော်`, `မအေးအေး`). If you change the database schema (such as adding `TblAuditLog.Sequence`), delete any stale `SarTike.db` file before restarting.
 
 ### 2. Run the Tests
 ```bash
-dotnet test
+dotnet test backend/SarTike.sln
 ```
 
-### 3. Run the Frontend (`web/`)
+### 3. Run the Frontend (`frontend/`)
 ```bash
-cd web
+cd frontend
 npm install
 npm run dev
 ```
-- Opens at `http://localhost:5173` (`strictPort: true` is enabled in `web/vite.config.ts`, so stop any other dev server using port `5173` first).
+- Opens at `http://localhost:5173` (`strictPort: true` is enabled in `frontend/vite.config.ts`, so stop any other dev server using port `5173` first).
 - Vite proxies `/api/*` to `http://localhost:5093` (or set `VITE_API_URL` if hosting the API elsewhere).
 - Uses Looseleaf components (`Card`, `Paper`, `Tape`, `Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `Badge`, `Alert`) installed via `shadcn`.
 
@@ -93,4 +93,4 @@ Although the library is named **MediatR**, using `IPublisher.Publish(INotificati
 3. **12-char string IDs generated in code**: `Guid.NewGuid().ToString("N")[..12]` lets `LetterService` know `letter.Id` before `SaveChangesAsync`, enabling single-commit unit of work.
 4. **UTC `DateTime` in SQLite**: EF Core SQLite cannot `ORDER BY DateTimeOffset`, so timestamps are stored as UTC `DateTime` and converted to `DateTimeOffset` only in API response DTOs.
 5. **No EF Migrations for demo**: `EnsureCreated()` is used in Development because SQLite has limited `ALTER TABLE` support.
-6. **Looseleaf UI fallback**: `web/` uses the Looseleaf `@looseleaf` registry configuration in `components.json` paired with plain CSS hand-drawn paper/sticky-note styles so every Burmese form control and sticky note works reliably.
+6. **Looseleaf UI**: `frontend/` uses the Looseleaf `@looseleaf` registry configuration in `components.json` with `Card`, `Paper`, `Tape`, `Desk`, `Envelope`, `Stamp`, `Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `Badge`, and `Alert`.

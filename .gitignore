@@ -14,7 +14,7 @@ TestResults/
 *.db-wal
 
 # Node / Vite
-web/node_modules/
-web/dist/
-web/.vite/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
 .env.local
