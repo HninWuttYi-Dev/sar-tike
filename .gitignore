@@ -6,6 +6,7 @@ obj/
 *.user
 *.suo
 TestResults/
+*.sln.startup.json
 
 # SQLite demo databases
 *.db
